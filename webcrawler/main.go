@@ -11,8 +11,14 @@ func main() {
 	client := &http.Client{
 		Timeout: 5 * time.Second,
 	}
-	_, err := crawler.Fetch(client, "https://www.bbc.com/news")
+	html, err := crawler.Fetch(client, "https://www.bbc.com/news")
 	if err != nil {
 		fmt.Println(err)
+		return
+	}
+	_, err = crawler.ExtractLinks(html)
+	if err != nil {
+		fmt.Println(err)
+		return
 	}
 }
